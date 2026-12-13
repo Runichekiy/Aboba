@@ -47,22 +47,28 @@
 //Console.Write(number4);
 
 //Console.WriteLine("Enter 6-digit number");
+
 //int number = int.Parse(Console.ReadLine());
-//if (number>= 100000 && number <= 999999)
+//if (number >= 100000 && number <= 999999)
 //{
-//    string numberStr = number.ToString();
-//    Console.WriteLine("Which number change (place 1-6): ");
-//    int num1 = int.Parse(Console.ReadLine());
-//    Console.WriteLine("Which number u want replace places with (1-6): ");
-//    int num2 = int.Parse(Console.ReadLine());
-//    if (num1 >= 1 && num1 <= 6 && num2 >= 1 && num2 <= 6)
+//    int firstDigit = number / 100000;
+//    int secondDigit = (number / 10000) % 10;
+//    int thirdDigit = (number / 1000) % 10;
+//    int fourthDigit = (number / 100) % 10;
+//    int fifthDigit = (number / 10) % 10;
+//    int sixthDigit = number % 10;
+//    int firstNum = int.Parse(Console.ReadLine());
+//    int secondNum = int.Parse(Console.ReadLine());
+//    if (firstNum >= 1 && firstNum <= 6 && secondNum >= 1 && secondNum <= 6)
 //    {
-//        char[] numberArray = numberStr.ToCharArray();
-//        char temp = numberArray[num1 - 1];
-//        numberArray[num1 - 1] = numberArray[num2 - 1];
-//        numberArray[num2 - 1] = temp;
-//        string newNumberStr = new string(numberArray);
-//        Console.WriteLine("New number: " + newNumberStr);
+//        int[] digits = { firstDigit, secondDigit, thirdDigit, fourthDigit, fifthDigit, sixthDigit };
+//        int temp = digits[firstNum - 1];
+//        digits[firstNum - 1] = digits[secondNum - 1];
+//        digits[secondNum - 1] = temp;
+//        for (int i = 0; i < digits.Length; i++)
+//        {
+//            Console.Write(digits[i]);
+//        }
 //    }
 //    else
 //    {
@@ -128,20 +134,20 @@
 //    Console.WriteLine("Not Armstrong number");
 //}
 
-int number = int.Parse(Console.ReadLine());
-int sum = 1;
-for (int i = 2; i < number; i++)
-{
-    if (number % i == 0)
-    {
-        sum += i;
-    }
-}
-if (sum == number)
-{
-    Console.WriteLine("Perfect number");
-}
-else
-{
-    Console.WriteLine("Not perfect number");
-}
+//int number = int.Parse(Console.ReadLine());
+//int sum = 1;
+//for (int i = 2; i < number; i++)
+//{
+//    if (number % i == 0)
+//    {
+//        sum += i;
+//    }
+//}
+//if (sum == number)
+//{
+//    Console.WriteLine("Perfect number");
+//}
+//else
+//{
+//    Console.WriteLine("Not perfect number");
+//}
