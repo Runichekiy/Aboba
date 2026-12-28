@@ -299,3 +299,73 @@ class BorderPasport
     }
 }
 
+class BankAccount
+{
+    private int _balance = 0;
+    
+    public BankAccount(int balance)
+    {
+        try
+        {
+           if (balance<0)
+            {
+                throw new FormatException();
+            }
+        }
+        catch(FormatException)
+        {
+            Console.WriteLine("Negative balance");
+            throw;
+        }
+        _balance = balance;
+    }
+    public int balance
+    {
+        get { return _balance; }
+    }
+
+    public int WithdrawMoney (int count)
+    {
+        try
+        {
+            if (count > _balance)
+            {
+                throw new ArgumentOutOfRangeException();
+            }
+            if (count<0)
+            {
+                throw new FormatException();
+            }
+        }
+        catch (ArgumentOutOfRangeException)
+        {
+            Console.WriteLine("Insufficient money");
+            throw;
+        }
+        catch (FormatException)
+        {
+            Console.WriteLine("Why its negative ?");
+            throw;
+        }
+
+        _balance -= count;
+        return count;
+    }
+
+    public void AddMoney(int count)
+    {
+        try
+        {
+            if (count < 0)
+            {
+                throw new FormatException();
+            }
+        }
+        catch (FormatException)
+        {
+            Console.WriteLine("Why its negative?");
+            throw;
+        }
+        _balance += checked(_balance + count);
+    }
+}
